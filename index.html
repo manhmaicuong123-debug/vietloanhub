@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VietLoanHub - Giải pháp tài chính online</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Be Vietnam Pro',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    background:
+    radial-gradient(circle at top left,rgba(255,94,0,0.22),transparent 30%),
+    radial-gradient(circle at top right,rgba(255,0,60,0.18),transparent 28%),
+    radial-gradient(circle at bottom center,rgba(255,145,0,0.12),transparent 30%),
+    linear-gradient(135deg,#000000,#0b0b0b,#111111);
+}
+
+.bg::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:999;
+    backdrop-filter:blur(16px);
+    background:rgba(0,0,0,0.7);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.nav-wrap{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+    padding:18px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    background:linear-gradient(90deg,#ff5e00,#ff9900,#ff2d55);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:32px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#d1d5db;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.menu a:hover{
+    color:#ff7b00;
+}
+
+.nav-btn{
+    padding:12px 22px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+    color:white !important;
+    font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:60px;
+    align-items:center;
+    padding:70px 0;
+}
+
+.hero-text span{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    color:#ff9d00;
+    font-size:14px;
+    margin-bottom:24px;
+}
+
+.hero-text h1{
+    font-size:78px;
+    line-height:1.05;
+    margin-bottom:24px;
+    font-weight:800;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#ff5e00,#ff9900,#ff2d55);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    color:#d1d5db;
+    line-height:1.9;
+    font-size:17px;
+    margin-bottom:36px;
+    max-width:650px;
+}
+
+.hero-btns{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 30px;
+    border-radius:18px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+    color:white;
+    box-shadow:0 10px 35px rgba(255,94,0,0.25);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* HERO CARD */
+
+.hero-card{
+    position:relative;
+    overflow:hidden;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:36px;
+    padding:36px;
+    backdrop-filter:blur(18px);
+}
+
+.hero-card::before{
+    content:'';
+    position:absolute;
+    width:240px;
+    height:240px;
+    border-radius:50%;
+    background:rgba(255,94,0,0.15);
+    top:-100px;
+    right:-100px;
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
+}
+
+.live{
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(34,197,94,0.12);
+    border:1px solid rgba(34,197,94,0.3);
+    color:#4ade80;
+    font-size:13px;
+}
+
+.chart{
+    height:220px;
+    border-radius:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
+    position:relative;
+    overflow:hidden;
+    margin-bottom:24px;
+}
+
+.chart::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"250\"><polyline fill=\"none\" stroke=\"%23ff7300\" stroke-width=\"5\" points=\"0,220 90,180 180,190 260,130 340,145 430,80 520,100 620,40 720,60 800,10\"/></svg>');
+    background-size:cover;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.stat{
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    padding:20px;
+}
+
+.stat h2{
+    font-size:30px;
+    margin-bottom:6px;
+}
+
+.stat span{
+    color:#d1d5db;
+    font-size:13px;
+}
+
+/* CONTAINER */
+
+.container{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+}
+
+.section{
+    margin-bottom:120px;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:48px;
+    margin-bottom:16px;
+}
+
+.section-title p{
+    color:#d1d5db;
+    max-width:720px;
+    margin:auto;
+    line-height:1.9;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+}
+
+.feature{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:36px;
+    transition:0.35s;
+}
+
+.feature:hover{
+    transform:translateY(-8px);
+    border-color:#ff5e00;
+}
+
+.feature-icon{
+    font-size:46px;
+    margin-bottom:22px;
+}
+
+.feature h3{
+    font-size:24px;
+    margin-bottom:14px;
+}
+
+.feature p{
+    color:#d1d5db;
+    line-height:1.8;
+}
+
+/* SERVICES */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+}
+
+.service-card{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:34px;
+    padding:36px;
+    transition:0.35s;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+    border-color:#ff5e00;
+}
+
+.service-card::before{
+    content:'';
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:rgba(255,94,0,0.1);
+    top:-60px;
+    right:-60px;
+}
+
+.tag{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.service-card h3{
+    font-size:34px;
+    margin-bottom:14px;
+}
+
+.service-card p{
+    color:#d1d5db;
+    line-height:1.8;
+    margin-bottom:24px;
+}
+
+.service-card ul{
+    list-style:none;
+    margin-bottom:28px;
+}
+
+.service-card ul li{
+    margin-bottom:12px;
+    color:#f3f4f6;
+    line-height:1.8;
+}
+
+.card-btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:16px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+    font-weight:600;
+}
+
+/* STATS */
+
+.numbers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:24px;
+}
+
+.number-box{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:36px;
+}
+
+.number-box h2{
+    font-size:52px;
+    margin-bottom:14px;
+    background:linear-gradient(90deg,#ff5e00,#ff9900);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.number-box p{
+    color:#d1d5db;
+    line-height:1.8;
+}
+
+/* PROCESS */
+
+.process{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:24px;
+}
+
+.process-box{
+    position:relative;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:34px;
+}
+
+.process-number{
+    position:absolute;
+    top:22px;
+    right:22px;
+    font-size:42px;
+    color:rgba(255,255,255,0.08);
+    font-weight:800;
+}
+
+.process-box h3{
+    margin:44px 0 14px;
+    font-size:24px;
+}
+
+.process-box p{
+    color:#d1d5db;
+    line-height:1.8;
+}
+
+/* REVIEWS */
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+}
+
+.review{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:32px;
+}
+
+.review p{
+    color:#e5e7eb;
+    line-height:1.9;
+    margin:18px 0 24px;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+}
+
+/* CTA */
+
+.cta{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,94,0,0.18),rgba(255,45,85,0.15));
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:40px;
+    padding:80px 40px;
+    text-align:center;
+}
+
+.cta::before{
+    content:'';
+    position:absolute;
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.05);
+    top:-140px;
+    right:-140px;
+}
+
+.cta h2{
+    font-size:54px;
+    margin-bottom:20px;
+}
+
+.cta p{
+    color:#d1d5db;
+    max-width:760px;
+    margin:auto;
+    line-height:1.9;
+    margin-bottom:36px;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:100px;
+    padding:50px 20px;
+    text-align:center;
+    color:#9ca3af;
+    border-top:1px solid rgba(255,255,255,0.08);
+    line-height:1.9;
+    font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero-text h1{
+    font-size:48px;
+}
+
+.section-title h2,
+.cta h2{
+    font-size:36px;
+}
+
+.menu{
+    display:none;
+}
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="nav-wrap">
+
+        <div class="logo">VietLoanHub</div>
+
+        <div class="menu">
+            <a href="#about">Giới thiệu</a>
+            <a href="#services">Đối tác</a>
+            <a href="#process">Quy trình</a>
+            <a href="#reviews">Đánh giá</a>
+            <a href="#" class="nav-btn">Bắt đầu</a>
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <span>⚡ VIETNAM FINANCE PLATFORM</span>
+
+        <h1>
+            Giải pháp tài chính
+            <span class="gradient">online hiện đại</span>
+            dành cho người Việt
+        </h1>
+
+        <p>
+            VietLoanHub tổng hợp các nền tảng tài chính online phổ biến với thiết kế dark mode cao cấp,
+            tốc độ nhanh và trải nghiệm mượt mà trên mọi thiết bị.
+        </p>
+
+        <div class="hero-btns">
+
+            <a href="#services" class="btn btn-primary">
+                Khám phá ngay
+            </a>
+
+            <a href="#about" class="btn btn-secondary">
+                Tìm hiểu thêm
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-card">
+
+        <div class="card-top">
+
+            <h3>Finance Dashboard</h3>
+
+            <div class="live">● LIVE</div>
+
+        </div>
+
+        <div class="chart"></div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h2>24/7</h2>
+                <span>Hoạt động liên tục</span>
+            </div>
+
+            <div class="stat">
+                <h2>100K+</h2>
+                <span>Người dùng</span>
+            </div>
+
+            <div class="stat">
+                <h2>99%</h2>
+                <span>Responsive mobile</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="container section" id="about">
+
+    <div class="section-title">
+
+        <h2>Tại sao chọn VietLoanHub?</h2>
+
+        <p>
+            Trải nghiệm giao diện hiện đại kết hợp hiệu năng tối ưu giúp thao tác nhanh chóng và chuyên nghiệp hơn.
+        </p>
+
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🚀</div>
+            <h3>Tốc độ tải nhanh</h3>
+            <p>Website hoạt động mượt mà trên cả điện thoại và máy tính.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>Bảo mật tối ưu</h3>
+            <p>Hệ thống được thiết kế nhằm đảm bảo trải nghiệm an toàn hơn.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📱</div>
+            <h3>Responsive hiện đại</h3>
+            <p>Hiển thị đẹp mắt trên mọi kích thước màn hình và thiết bị.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Trải nghiệm mượt</h3>
+            <p>Bố cục trực quan giúp người dùng thao tác nhanh chóng hơn.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="container section" id="services">
+
+    <div class="section-title">
+
+        <h2>Đối tác nổi bật</h2>
+
+        <p>
+            Các nền tảng tài chính online được nhiều người dùng lựa chọn với giao diện hiện đại và tối ưu trải nghiệm.
+        </p>
+
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+
+            <div class="tag">HOT</div>
+
+            <h3>Cashonline</h3>
+
+            <p>Hệ thống trực tuyến với giao diện tối giản và trải nghiệm chuyên nghiệp.</p>
+
+            <ul>
+                <li>✔ Hoạt động ổn định</li>
+                <li>✔ Responsive mọi thiết bị</li>
+                <li>✔ Thiết kế hiện đại</li>
+                <li>✔ Tối ưu trải nghiệm người dùng</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">ƯU TIÊN</div>
+
+            <h3>Mazilla</h3>
+
+            <p>Nền tảng được tối ưu cho trải nghiệm mobile với thao tác đơn giản.</p>
+
+            <ul>
+                <li>✔ Thiết kế dark mode cao cấp</li>
+                <li>✔ Tốc độ phản hồi nhanh</li>
+                <li>✔ Bảo mật dữ liệu</li>
+                <li>✔ Quy trình hiện đại</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">NỔI BẬT</div>
+
+            <h3>Credilo</h3>
+
+            <p>Giải pháp đăng ký trực tuyến với tốc độ xử lý tối ưu.</p>
+
+            <ul>
+                <li>✔ Đăng ký online nhanh chóng</li>
+                <li>✔ Hỗ trợ trực tuyến 24/7</li>
+                <li>✔ Giao diện thân thiện</li>
+                <li>✔ Hoạt động trên mọi thiết bị</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">DUYỆT CAO</div>
+
+            <h3>Credy</h3>
+
+            <p>Quy trình trực tuyến tối ưu với trải nghiệm đơn giản.</p>
+
+            <ul>
+                <li>✔ Đăng ký dễ dàng</li>
+                <li>✔ Hỗ trợ nhanh chóng</li>
+                <li>✔ Responsive mobile</li>
+                <li>✔ Giao diện hiện đại</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">TIN DÙNG</div>
+
+            <h3>Finami</h3>
+
+            <p>Giải pháp trực tuyến với giao diện thân thiện và tối ưu hiệu năng.</p>
+
+            <ul>
+                <li>✔ Hỗ trợ người dùng mới</li>
+                <li>✔ Tốc độ tải nhanh</li>
+                <li>✔ Thiết kế responsive</li>
+                <li>✔ Hệ thống ổn định</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">MỚI</div>
+
+            <h3>Finloo</h3>
+
+            <p>Nền tảng trực tuyến tối ưu thao tác và trải nghiệm người dùng.</p>
+
+            <ul>
+                <li>✔ Giao diện tối giản</li>
+                <li>✔ Quy trình nhanh chóng</li>
+                <li>✔ Hỗ trợ online liên tục</li>
+                <li>✔ Hiển thị đẹp trên mobile</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section class="container section" id="process">
+
+    <div class="section-title">
+
+        <h2>Quy trình trải nghiệm</h2>
+
+        <p>
+            Chỉ với vài bước đơn giản để bắt đầu sử dụng nền tảng.
+        </p>
+
+    </div>
+
+    <div class="process">
+
+        <div class="process-box">
+
+            <div class="process-number">01</div>
+
+            <h3>Chọn dịch vụ</h3>
+
+            <p>Lựa chọn nền tảng phù hợp với nhu cầu của bạn.</p>
+
+        </div>
+
+        <div class="process-box">
+
+            <div class="process-number">02</div>
+
+            <h3>Đăng ký online</h3>
+
+            <p>Hoàn tất biểu mẫu trực tuyến nhanh chóng.</p>
+
+        </div>
+
+        <div class="process-box">
+
+            <div class="process-number">03</div>
+
+            <h3>Hệ thống xử lý</h3>
+
+            <p>Quy trình tự động hỗ trợ phản hồi nhanh hơn.</p>
+
+        </div>
+
+        <div class="process-box">
+
+            <div class="process-number">04</div>
+
+            <h3>Theo dõi kết quả</h3>
+
+            <p>Kiểm tra trạng thái trên mọi thiết bị.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section class="container section" id="reviews">
+
+    <div class="section-title">
+
+        <h2>Người dùng đánh giá</h2>
+
+        <p>
+            Phản hồi tích cực từ người dùng đã trải nghiệm nền tảng.
+        </p>
+
+    </div>
+
+    <div class="review-grid">
+
+        <div class="review">
+
+            ⭐⭐⭐⭐⭐
+
+            <p>
+                “Thiết kế hiện đại và tốc độ tải rất nhanh trên điện thoại.”
+            </p>
+
+            <div class="user">
+                <div class="avatar"></div>
+                <div>
+                    <strong>Minh Anh</strong><br>
+                    <span style="color:#9ca3af;">Người dùng</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="review">
+
+            ⭐⭐⭐⭐⭐
+
+            <p>
+                “Dark mode nhìn rất cao cấp và trải nghiệm cực kỳ mượt.”
+            </p>
+
+            <div class="user">
+                <div class="avatar"></div>
+                <div>
+                    <strong>Hoàng Nam</strong><br>
+                    <span style="color:#9ca3af;">Người dùng</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="review">
+
+            ⭐⭐⭐⭐
+
+            <p>
+                “Bố cục trực quan và dễ thao tác hơn nhiều website khác.”
+            </p>
+
+            <div class="user">
+                <div class="avatar"></div>
+                <div>
+                    <strong>Tuấn Kiệt</strong><br>
+                    <span style="color:#9ca3af;">Người dùng</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="container">
+
+    <div class="cta">
+
+        <h2>Bắt đầu cùng VietLoanHub</h2>
+
+        <p>
+            Khám phá nền tảng tài chính online với giao diện hiện đại, 
+            hiệu năng tối ưu và trải nghiệm chuyên nghiệp trên mọi thiết bị.
+        </p>
+
+        <a href="#" class="btn btn-primary">
+            Khám phá ngay
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    © 2026 VietLoanHub — Nền tảng giới thiệu giải pháp tài chính trực tuyến.
+
+    <br><br>
+
+    ⚠️ Nội dung trên website mang tính chất giới thiệu và hỗ trợ thông tin trực tuyến.
+
+</footer>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VietLoanHub - Giải pháp tài chính online</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Be Vietnam Pro',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    background:
+    radial-gradient(circle at top left,rgba(255,94,0,0.22),transparent 30%),
+    radial-gradient(circle at top right,rgba(255,0,60,0.18),transparent 28%),
+    radial-gradient(circle at bottom center,rgba(255,145,0,0.12),transparent 30%),
+    linear-gradient(135deg,#000000,#0b0b0b,#111111);
+}
+
+.bg::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:999;
+    backdrop-filter:blur(16px);
+    background:rgba(0,0,0,0.7);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.nav-wrap{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+    padding:18px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    background:linear-gradient(90deg,#ff5e00,#ff9900,#ff2d55);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:32px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#d1d5db;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.menu a:hover{
+    color:#ff7b00;
+}
+
+.nav-btn{
+    padding:12px 22px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+    color:white !important;
+    font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:60px;
+    align-items:center;
+    padding:70px 0;
+}
+
+.hero-text span{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    color:#ff9d00;
+    font-size:14px;
+    margin-bottom:24px;
+}
+
+.hero-text h1{
+    font-size:78px;
+    line-height:1.05;
+    margin-bottom:24px;
+    font-weight:800;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#ff5e00,#ff9900,#ff2d55);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    color:#d1d5db;
+    line-height:1.9;
+    font-size:17px;
+    margin-bottom:36px;
+    max-width:650px;
+}
+
+.hero-btns{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 30px;
+    border-radius:18px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+    color:white;
+    box-shadow:0 10px 35px rgba(255,94,0,0.25);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* HERO CARD */
+
+.hero-card{
+    position:relative;
+    overflow:hidden;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:36px;
+    padding:36px;
+    backdrop-filter:blur(18px);
+}
+
+.hero-card::before{
+    content:'';
+    position:absolute;
+    width:240px;
+    height:240px;
+    border-radius:50%;
+    background:rgba(255,94,0,0.15);
+    top:-100px;
+    right:-100px;
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
+}
+
+.live{
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(34,197,94,0.12);
+    border:1px solid rgba(34,197,94,0.3);
+    color:#4ade80;
+    font-size:13px;
+}
+
+.chart{
+    height:220px;
+    border-radius:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));
+    position:relative;
+    overflow:hidden;
+    margin-bottom:24px;
+}
+
+.chart::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"250\"><polyline fill=\"none\" stroke=\"%23ff7300\" stroke-width=\"5\" points=\"0,220 90,180 180,190 260,130 340,145 430,80 520,100 620,40 720,60 800,10\"/></svg>');
+    background-size:cover;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.stat{
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    padding:20px;
+}
+
+.stat h2{
+    font-size:30px;
+    margin-bottom:6px;
+}
+
+.stat span{
+    color:#d1d5db;
+    font-size:13px;
+}
+
+/* CONTAINER */
+
+.container{
+    width:92%;
+    max-width:1250px;
+    margin:auto;
+}
+
+.section{
+    margin-bottom:120px;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:48px;
+    margin-bottom:16px;
+}
+
+.section-title p{
+    color:#d1d5db;
+    max-width:720px;
+    margin:auto;
+    line-height:1.9;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+}
+
+.feature{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:36px;
+    transition:0.35s;
+}
+
+.feature:hover{
+    transform:translateY(-8px);
+    border-color:#ff5e00;
+}
+
+.feature-icon{
+    font-size:46px;
+    margin-bottom:22px;
+}
+
+.feature h3{
+    font-size:24px;
+    margin-bottom:14px;
+}
+
+.feature p{
+    color:#d1d5db;
+    line-height:1.8;
+}
+
+/* SERVICES */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+}
+
+.service-card{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:34px;
+    padding:36px;
+    transition:0.35s;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+    border-color:#ff5e00;
+}
+
+.service-card::before{
+    content:'';
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:rgba(255,94,0,0.1);
+    top:-60px;
+    right:-60px;
+}
+
+.tag{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.service-card h3{
+    font-size:34px;
+    margin-bottom:14px;
+}
+
+.service-card p{
+    color:#d1d5db;
+    line-height:1.8;
+    margin-bottom:24px;
+}
+
+.service-card ul{
+    list-style:none;
+    margin-bottom:28px;
+}
+
+.service-card ul li{
+    margin-bottom:12px;
+    color:#f3f4f6;
+    line-height:1.8;
+}
+
+.card-btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    padding:16px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+    font-weight:600;
+}
+
+/* STATS */
+
+.numbers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:24px;
+}
+
+.number-box{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:36px;
+}
+
+.number-box h2{
+    font-size:52px;
+    margin-bottom:14px;
+    background:linear-gradient(90deg,#ff5e00,#ff9900);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.number-box p{
+    color:#d1d5db;
+    line-height:1.8;
+}
+
+/* PROCESS */
+
+.process{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:24px;
+}
+
+.process-box{
+    position:relative;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:34px;
+}
+
+.process-number{
+    position:absolute;
+    top:22px;
+    right:22px;
+    font-size:42px;
+    color:rgba(255,255,255,0.08);
+    font-weight:800;
+}
+
+.process-box h3{
+    margin:44px 0 14px;
+    font-size:24px;
+}
+
+.process-box p{
+    color:#d1d5db;
+    line-height:1.8;
+}
+
+/* REVIEWS */
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+}
+
+.review{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:32px;
+}
+
+.review p{
+    color:#e5e7eb;
+    line-height:1.9;
+    margin:18px 0 24px;
+}
+
+.user{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ff5e00,#ff2d55);
+}
+
+/* CTA */
+
+.cta{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,94,0,0.18),rgba(255,45,85,0.15));
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:40px;
+    padding:80px 40px;
+    text-align:center;
+}
+
+.cta::before{
+    content:'';
+    position:absolute;
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.05);
+    top:-140px;
+    right:-140px;
+}
+
+.cta h2{
+    font-size:54px;
+    margin-bottom:20px;
+}
+
+.cta p{
+    color:#d1d5db;
+    max-width:760px;
+    margin:auto;
+    line-height:1.9;
+    margin-bottom:36px;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:100px;
+    padding:50px 20px;
+    text-align:center;
+    color:#9ca3af;
+    border-top:1px solid rgba(255,255,255,0.08);
+    line-height:1.9;
+    font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero-text h1{
+    font-size:48px;
+}
+
+.section-title h2,
+.cta h2{
+    font-size:36px;
+}
+
+.menu{
+    display:none;
+}
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="nav-wrap">
+
+        <div class="logo">VietLoanHub</div>
+
+        <div class="menu">
+            <a href="#about">Giới thiệu</a>
+            <a href="#services">Đối tác</a>
+            <a href="#process">Quy trình</a>
+            <a href="#reviews">Đánh giá</a>
+            <a href="#" class="nav-btn">Bắt đầu</a>
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <span>⚡ VIETNAM FINANCE PLATFORM</span>
+
+        <h1>
+            Giải pháp tài chính
+            <span class="gradient">online hiện đại</span>
+            dành cho người Việt
+        </h1>
+
+        <p>
+            VietLoanHub tổng hợp các nền tảng tài chính online phổ biến với thiết kế dark mode cao cấp,
+            tốc độ nhanh và trải nghiệm mượt mà trên mọi thiết bị.
+        </p>
+
+        <div class="hero-btns">
+
+            <a href="#services" class="btn btn-primary">
+                Khám phá ngay
+            </a>
+
+            <a href="#about" class="btn btn-secondary">
+                Tìm hiểu thêm
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-card">
+
+        <div class="card-top">
+
+            <h3>Finance Dashboard</h3>
+
+            <div class="live">● LIVE</div>
+
+        </div>
+
+        <div class="chart"></div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h2>24/7</h2>
+                <span>Hoạt động liên tục</span>
+            </div>
+
+            <div class="stat">
+                <h2>100K+</h2>
+                <span>Người dùng</span>
+            </div>
+
+            <div class="stat">
+                <h2>99%</h2>
+                <span>Responsive mobile</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="container section" id="about">
+
+    <div class="section-title">
+
+        <h2>Tại sao chọn VietLoanHub?</h2>
+
+        <p>
+            Trải nghiệm giao diện hiện đại kết hợp hiệu năng tối ưu giúp thao tác nhanh chóng và chuyên nghiệp hơn.
+        </p>
+
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🚀</div>
+            <h3>Tốc độ tải nhanh</h3>
+            <p>Website hoạt động mượt mà trên cả điện thoại và máy tính.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>Bảo mật tối ưu</h3>
+            <p>Hệ thống được thiết kế nhằm đảm bảo trải nghiệm an toàn hơn.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📱</div>
+            <h3>Responsive hiện đại</h3>
+            <p>Hiển thị đẹp mắt trên mọi kích thước màn hình và thiết bị.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Trải nghiệm mượt</h3>
+            <p>Bố cục trực quan giúp người dùng thao tác nhanh chóng hơn.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="container section" id="services">
+
+    <div class="section-title">
+
+        <h2>Đối tác nổi bật</h2>
+
+        <p>
+            Các nền tảng tài chính online được nhiều người dùng lựa chọn với giao diện hiện đại và tối ưu trải nghiệm.
+        </p>
+
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+
+            <div class="tag">HOT</div>
+
+            <h3>Cashonline</h3>
+
+            <p>Hệ thống trực tuyến với giao diện tối giản và trải nghiệm chuyên nghiệp.</p>
+
+            <ul>
+                <li>✔ Hoạt động ổn định</li>
+                <li>✔ Responsive mọi thiết bị</li>
+                <li>✔ Thiết kế hiện đại</li>
+                <li>✔ Tối ưu trải nghiệm người dùng</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">ƯU TIÊN</div>
+
+            <h3>Mazilla</h3>
+
+            <p>Nền tảng được tối ưu cho trải nghiệm mobile với thao tác đơn giản.</p>
+
+            <ul>
+                <li>✔ Thiết kế dark mode cao cấp</li>
+                <li>✔ Tốc độ phản hồi nhanh</li>
+                <li>✔ Bảo mật dữ liệu</li>
+                <li>✔ Quy trình hiện đại</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">NỔI BẬT</div>
+
+            <h3>Credilo</h3>
+
+            <p>Giải pháp đăng ký trực tuyến với tốc độ xử lý tối ưu.</p>
+
+            <ul>
+                <li>✔ Đăng ký online nhanh chóng</li>
+                <li>✔ Hỗ trợ trực tuyến 24/7</li>
+                <li>✔ Giao diện thân thiện</li>
+                <li>✔ Hoạt động trên mọi thiết bị</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">DUYỆT CAO</div>
+
+            <h3>Credy</h3>
+
+            <p>Quy trình trực tuyến tối ưu với trải nghiệm đơn giản.</p>
+
+            <ul>
+                <li>✔ Đăng ký dễ dàng</li>
+                <li>✔ Hỗ trợ nhanh chóng</li>
+                <li>✔ Responsive mobile</li>
+                <li>✔ Giao diện hiện đại</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">TIN DÙNG</div>
+
+            <h3>Finami</h3>
+
+            <p>Giải pháp trực tuyến với giao diện thân thiện và tối ưu hiệu năng.</p>
+
+            <ul>
+                <li>✔ Hỗ trợ người dùng mới</li>
+                <li>✔ Tốc độ tải nhanh</li>
+                <li>✔ Thiết kế responsive</li>
+                <li>✔ Hệ thống ổn định</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+        <div class="service-card">
+
+            <div class="tag">MỚI</div>
+
+            <h3>Finloo</h3>
+
+            <p>Nền tảng trực tuyến tối ưu thao tác và trải nghiệm người dùng.</p>
+
+            <ul>
+                <li>✔ Giao diện tối giản</li>
+                <li>✔ Quy trình nhanh chóng</li>
+                <li>✔ Hỗ trợ online liên tục</li>
+                <li>✔ Hiển thị đẹp trên mobile</li>
+            </ul>
+
+            <a href="#" class="card-btn">Truy cập ngay</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section class="container section" id="process">
+
+    <div class="section-title">
+
+        <h2>Quy trình trải nghiệm</h2>
+
+        <p>
+            Chỉ với vài bước đơn giản để bắt đầu sử dụng nền tảng.
+        </p>
+
+    </div>
+
+    <div class="process">
+
+        <div class="process-box">
+
+            <div class="process-number">01</div>
+
+            <h3>Chọn dịch vụ</h3>
+
+            <p>Lựa chọn nền tảng phù hợp với nhu cầu của bạn.</p>
+
+        </div>
+
+        <div class="process-box">
+
+            <div class="process-number">02</div>
+
+            <h3>Đăng ký online</h3>
+
+            <p>Hoàn tất biểu mẫu trực tuyến nhanh chóng.</p>
+
+        </div>
+
+        <div class="process-box">
+
+            <div class="process-number">03</div>
+
+            <h3>Hệ thống xử lý</h3>
+
+            <p>Quy trình tự động hỗ trợ phản hồi nhanh hơn.</p>
+
+        </div>
+
+        <div class="process-box">
+
+            <div class="process-number">04</div>
+
+            <h3>Theo dõi kết quả</h3>
+
+            <p>Kiểm tra trạng thái trên mọi thiết bị.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section class="container section" id="reviews">
+
+    <div class="section-title">
+
+        <h2>Người dùng đánh giá</h2>
+
+        <p>
+            Phản hồi tích cực từ người dùng đã trải nghiệm nền tảng.
+        </p>
+
+    </div>
+
+    <div class="review-grid">
+
+        <div class="review">
+
+            ⭐⭐⭐⭐⭐
+
+            <p>
+                “Thiết kế hiện đại và tốc độ tải rất nhanh trên điện thoại.”
+            </p>
+
+            <div class="user">
+                <div class="avatar"></div>
+                <div>
+                    <strong>Minh Anh</strong><br>
+                    <span style="color:#9ca3af;">Người dùng</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="review">
+
+            ⭐⭐⭐⭐⭐
+
+            <p>
+                “Dark mode nhìn rất cao cấp và trải nghiệm cực kỳ mượt.”
+            </p>
+
+            <div class="user">
+                <div class="avatar"></div>
+                <div>
+                    <strong>Hoàng Nam</strong><br>
+                    <span style="color:#9ca3af;">Người dùng</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="review">
+
+            ⭐⭐⭐⭐
+
+            <p>
+                “Bố cục trực quan và dễ thao tác hơn nhiều website khác.”
+            </p>
+
+            <div class="user">
+                <div class="avatar"></div>
+                <div>
+                    <strong>Tuấn Kiệt</strong><br>
+                    <span style="color:#9ca3af;">Người dùng</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="container">
+
+    <div class="cta">
+
+        <h2>Bắt đầu cùng VietLoanHub</h2>
+
+        <p>
+            Khám phá nền tảng tài chính online với giao diện hiện đại, 
+            hiệu năng tối ưu và trải nghiệm chuyên nghiệp trên mọi thiết bị.
+        </p>
+
+        <a href="#" class="btn btn-primary">
+            Khám phá ngay
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    © 2026 VietLoanHub — Nền tảng giới thiệu giải pháp tài chính trực tuyến.
+
+    <br><br>
+
+    ⚠️ Nội dung trên website mang tính chất giới thiệu và hỗ trợ thông tin trực tuyến.
+
+</footer>
+
+</body>
+</html>
